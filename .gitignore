@@ -1,0 +1,21 @@
+# Segredos e ambiente local (Nunca versionar)
+.env
+*.pem
+*.key
+*.crt
+
+# Backend Java / Maven
+Backend/target
+*.class
+*.jar
+
+# Frontend Node / Vite
+client/node_modules/
+client/dist/
+
+# IDEs e sistema operacional
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
