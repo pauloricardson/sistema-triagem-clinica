@@ -1,0 +1,26 @@
+server:
+  port: 5000
+
+spring:
+  config:
+    import: optional:file:../.env[.properties]
+  application:
+    name: sistema-triagem
+  datasource:
+    url: "jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:triagem_clinica}\
+      ?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Fortaleza"
+    username: ${DB_USER:triagem}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+app:
+  jwt-secret: ${JWT_SECRET}
+  crypto-key: ${APP_CRYPTO_KEY}
+  hmac-key: ${APP_HMAC_KEY}
+  allowed-origins: ${ALLOWED_ORIGINS:http://localhost:3000}

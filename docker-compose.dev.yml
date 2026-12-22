@@ -1,0 +1,23 @@
+services:
+  mysql:
+    image: mysql:9.7
+    container_name: triagem_mysql_dev
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${DB_NAME:-triagem_clinica}
+      MYSQL_USER: ${DB_USER:-triagem}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      TZ: America/Fortaleza
+    ports:
+      - "127.0.0.1:3306:3306"
+    volumes:
+      - mysql_dev_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  mysql_dev_data:
