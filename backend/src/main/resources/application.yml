@@ -1,5 +1,5 @@
 server:
-  port: 5000
+  port: ${SERVER_PORT:8080}
 
 spring:
   config:
@@ -7,9 +7,9 @@ spring:
   application:
     name: sistema-triagem
   datasource:
-    url: "jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:triagem_clinica}\
+    url: "jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:sistema_triagem}\
       ?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Fortaleza"
-    username: ${DB_USER:triagem}
+    username: ${DB_USER:sistema_triagem}
     password: ${DB_PASSWORD}
   jpa:
     open-in-view: false
